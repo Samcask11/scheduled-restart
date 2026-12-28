@@ -30,7 +30,7 @@
 	],
 	"depends": {
 		"fabricloader": "*",
-		"minecraft": ">=1.21.0",
+		"minecraft": ">=1.21 <26.1",
 		"fabric": "*"
 	}
 }
