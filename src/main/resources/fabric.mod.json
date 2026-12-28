@@ -12,7 +12,13 @@
 		"sources": "https://github.com/Samcask11/scheduled-restart"
 	},
 	"license": "MIT",
-	"icon": "assets/scheduled-restart/icon.png",
+	"icon": {
+      "32": "assets/scheduled-restart/icon_32.png",
+      "64": "assets/scheduled-restart/icon_64.png",
+      "128": "assets/scheduled-restart/icon_128.png",
+      "256": "assets/scheduled-restart/icon_256.png",
+      "512": "assets/scheduled-restart/icon_512.png"
+    },
 	"environment": "*",
 	"entrypoints": {
 		"main": [
