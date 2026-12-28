@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "scheduled-restart",
-	"version": "${version}",
+	"version": "${mod_version}",
 	"name": "Scheduled Restart",
 	"description": "Allows for automatically restarting your server on a schedule.",
 	"authors": [
