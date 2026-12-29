@@ -8,10 +8,11 @@ import samcask.scheduledrestart.ScheduledRestart;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 
 public class RestartHandler {
     static final String os = System.getProperty("os.name").toLowerCase();
-    static final Path rootPath = Path.of(".");
+    static final Path rootPath = Paths.get(".");
     static String startupScriptPath = getStartupScriptPath();
 
     public static int restart(MinecraftServer server) {

@@ -3,7 +3,6 @@ package samcask.scheduledrestart.config;
 import samcask.scheduledrestart.ScheduledRestart;
 
 import java.io.*;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -37,7 +36,7 @@ public abstract class ConfigData {
             configFile.delete();
             configFile.getParentFile().mkdirs();
             Files.createFile(configFile.toPath());
-            PrintWriter writer = new PrintWriter(configFile, StandardCharsets.UTF_8);
+            PrintWriter writer = new PrintWriter(configFile);
             writer.write(newConfig.toString());
             writer.close();
         } catch (Exception e) {

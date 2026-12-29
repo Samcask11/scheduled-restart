@@ -39,12 +39,12 @@ public class AutoRestart {
     }
 
     private static int getTimeToNextDailyRestart(ArrayList<LocalTime> times) {
-        int delay = (int) Duration.between(currentTime, restartTime).toSeconds();
+        int delay = (int) Duration.between(currentTime, restartTime).getSeconds();
         int smallestDelay = delay;
         for (int i = 1; i < times.size(); i++) {
             restartTime = LocalDateTime.now().with(times.get(i));
             if (currentTime.isAfter(restartTime)) restartTime = restartTime.plusDays(1);
-            delay = (int)Duration.between(currentTime, restartTime).toSeconds();
+            delay = (int)Duration.between(currentTime, restartTime).getSeconds();
             if (delay < smallestDelay) smallestDelay = delay;
         }
         return smallestDelay;

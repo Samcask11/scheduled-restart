@@ -1,6 +1,7 @@
 package samcask.scheduledrestart.config;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalTime;
@@ -11,7 +12,7 @@ public class OldConfigData {
     String oldFileContent;
 
     public OldConfigData(Path oldFilePath) throws IOException {
-        oldFileContent = Files.readString(oldFilePath);
+        oldFileContent = new String(Files.readAllBytes(oldFilePath), StandardCharsets.UTF_8);
     }
 
     public String extractValue(String key, String defaultValue, char[] endPoints, Function<String, ?> parse) {
