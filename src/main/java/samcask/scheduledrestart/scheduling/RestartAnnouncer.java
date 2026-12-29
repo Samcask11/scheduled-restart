@@ -32,10 +32,10 @@ public class RestartAnnouncer {
     private static StringBuilder constructRestartWarning(Duration timeToRestart, StringBuilder message) {
         StringBuilder messageBuilder = new StringBuilder();
         messageBuilder.append(message);
-        constructRestartWarningSegment(messageBuilder, timeToRestart.toDaysPart(), "day", "days");
-        constructRestartWarningSegment(messageBuilder, timeToRestart.toHoursPart(), "hour", "hours");
-        constructRestartWarningSegment(messageBuilder, timeToRestart.toMinutesPart(), "minute", "minutes");
-        constructRestartWarningSegment(messageBuilder, timeToRestart.toSecondsPart(), "second", "seconds");
+        constructRestartWarningSegment(messageBuilder, timeToRestart.toDays(), "day", "days");
+        constructRestartWarningSegment(messageBuilder, timeToRestart.toHours() % 24, "hour", "hours");
+        constructRestartWarningSegment(messageBuilder, timeToRestart.toMinutes() % 60, "minute", "minutes");
+        constructRestartWarningSegment(messageBuilder, timeToRestart.getSeconds() % 60, "second", "seconds");
         return messageBuilder;
     }
 
