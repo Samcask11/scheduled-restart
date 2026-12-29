@@ -14,7 +14,7 @@ public class ManualRestart {
                 Commands.literal("restart")
                         .executes((context) ->
                                 RestartHandler.restart(context.getSource().getServer()))
-                        .then(Commands.argument("delay", TimeArgument.time())
+                        .then(Commands.argument("delay", TimeArgument.time(0))
                                 .executes((context) ->
                                         RestartScheduler.scheduleRestart(context.getSource().getServer(),
                                                 (long)IntegerArgumentType.getInteger(context, "delay") / 20,
